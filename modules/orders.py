@@ -38,6 +38,10 @@ class Orders:
         # --- Bottom Section: Cart Table ---
         Label(self.frame, text="Current Cart", font=("Segoe UI", 14, "bold"), bg="#F8FAFC", fg="#0F172A").pack(anchor="w", pady=(0, 10))
         
+        # Action Button (Packed first at the BOTTOM so it never gets pushed off screen)
+        Button(self.frame, text="📝 Place Order", font=("Segoe UI", 14, "bold"), bg="#10B981", fg="white", cursor="hand2", bd=0, pady=12, command=self.place_order).pack(side=BOTTOM, fill=X, pady=(10, 20))
+
+        # Table Card (Packed after so it only expands into the remaining space)
         table_card = Frame(self.frame, bg="white", highlightbackground="#E2E8F0", highlightthickness=1)
         table_card.pack(fill=BOTH, expand=True)
 
@@ -46,9 +50,6 @@ class Orders:
             self.cart_table.heading(col, text=col.upper())
             self.cart_table.column(col, anchor=CENTER)
         self.cart_table.pack(fill=BOTH, expand=True, padx=10, pady=10)
-
-        # Action Button
-        Button(self.frame, text="📝 Place Order", font=("Segoe UI", 14, "bold"), bg="#10B981", fg="white", cursor="hand2", bd=0, pady=12, command=self.place_order).pack(fill=X, pady=(20, 0))
 
         self.load_items()
 

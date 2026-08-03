@@ -1,0 +1,1 @@
+select * from canteen_db.admins;

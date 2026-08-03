@@ -6,7 +6,7 @@ def connect():
     return mysql.connector.connect(
         host="localhost",
         user="root",     
-        password="9541658940",     
+        password="isimran05",     
         database="canteen_db" 
     )
 

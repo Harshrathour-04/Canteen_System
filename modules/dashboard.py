@@ -55,7 +55,7 @@ class Dashboard:
         
         # Pack the Icon (Right Side)
         try:
-            img = Image.open(resource_path(f"asserts/icons/{icon_filename}")).resize((45, 45), Image.Resampling.LANCZOS)
+            img = Image.open(resource_path(f"assets/icons/{icon_filename}")).resize((45, 45), Image.Resampling.LANCZOS)
             photo = ImageTk.PhotoImage(img)
             self.dash_icons.append(photo) 
             

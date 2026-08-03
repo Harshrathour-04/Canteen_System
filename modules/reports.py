@@ -24,13 +24,11 @@ class Reports:
         
         Label(ff, text="Filter by Date (YYYY-MM-DD):", font=("Segoe UI", 12, "bold"), bg="white", fg="#0F172A").pack(side=LEFT, padx=(0, 10))
         Entry(ff, textvariable=self.date_var, font=("Segoe UI", 12), width=15, bg="#F8FAFC", relief=SOLID, bd=1).pack(side=LEFT, ipady=4, padx=(0, 15))
+        
+        # FIXED: Restored the corrupted emojis to proper UI icons
         Button(ff, text="🔍 Filter", bg="#064E3B", fg="white", font=("Segoe UI", 11, "bold"), bd=0, cursor="hand2", padx=15, command=self.filter_by_date).pack(side=LEFT, padx=(0, 10))
         Button(ff, text="🔄 Show All", bg="#64748B", fg="white", font=("Segoe UI", 11, "bold"), bd=0, cursor="hand2", padx=15, command=self.fetch_all).pack(side=LEFT, padx=(0, 10))
-        
-        # Analyze Data Button
         Button(ff, text="📊 Analyze Data", bg="#3B82F6", fg="white", font=("Segoe UI", 11, "bold"), bd=0, cursor="hand2", padx=15, command=self.analyze_data).pack(side=LEFT, padx=(0, 10))
-        
-        # NEW: Export to CSV Button
         Button(ff, text="💾 Export CSV", bg="#8B5CF6", fg="white", font=("Segoe UI", 11, "bold"), bd=0, cursor="hand2", padx=15, command=self.export_csv).pack(side=LEFT)
 
         # --- Table Section ---
@@ -72,6 +70,7 @@ class Reports:
                 for row in rows:
                     formatted_row = list(row)
                     if len(formatted_row) > 4:
+                        # FIXED: Changed corrupted 竄ｹ character back to the proper Rupee symbol ₹
                         formatted_row[4] = f"₹{formatted_row[4]:.2f}" if isinstance(formatted_row[4], (int, float)) else formatted_row[4]
                     self.table.insert('', END, values=formatted_row)
             conn.close()
@@ -149,6 +148,7 @@ class Reports:
             ax.bar(dates, totals, color="#10B981", edgecolor="#047857")
             ax.set_title("Total Revenue by Date", fontsize=14, fontweight="bold", color="#0F172A")
             ax.set_xlabel("Date", fontsize=11, fontweight="bold")
+            # FIXED: Changed corrupted 竄ｹ character back to the proper Rupee symbol ₹
             ax.set_ylabel("Revenue (₹)", fontsize=11, fontweight="bold")
             ax.grid(axis='y', linestyle='--', alpha=0.7)
             plt.xticks(rotation=45)

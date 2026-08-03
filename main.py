@@ -38,7 +38,7 @@ class Main:
         card.place(relx=0.5, rely=0.5, anchor=CENTER)
         
         try:
-            logo_img = Image.open(resource_path("asserts/logos/canteen_logo.png")).resize((85, 85), Image.Resampling.LANCZOS)
+            logo_img = Image.open(resource_path("assets/logos/canteen_logo.png")).resize((85, 85), Image.Resampling.LANCZOS)
             self.login_logo = ImageTk.PhotoImage(logo_img)
             Label(card, image=self.login_logo, bg="white").pack(pady=(0, 10))
         except Exception as e:
@@ -104,11 +104,13 @@ class Main:
         self.content_area = Frame(self.main_cont, bg=self.content_bg)
         self.content_area.pack(side=LEFT, fill=BOTH, expand=True, padx=20, pady=20)
 
+        # FIXED LOGO LOADING
         try:
-            logo_img = Image.open(resource_path("asserts/logos/canteen_logo.png")).resize((120, 120), Image.Resampling.LANCZOS)
+            logo_img = Image.open(resource_path("assets/logos/canteen_logo.png")).resize((120, 120), Image.Resampling.LANCZOS)
             self.logo_photo = ImageTk.PhotoImage(logo_img)
             Label(self.sidebar, image=self.logo_photo, bg=self.sidebar_bg).pack(pady=(20, 20))
         except Exception as e:
+            print(f"DEBUG: Could not load sidebar logo: {e}")
             Label(self.sidebar, text="[LOGO HERE]", font=("Segoe UI", 12, "bold"), bg=self.sidebar_bg, fg="white").pack(pady=(20, 20))
 
         Label(self.sidebar, text="MAIN MENU", font=("Segoe UI", 10, "bold"), bg=self.sidebar_bg, fg="#A7F3D0", anchor="w").pack(fill=X, padx=20, pady=(0, 10))
@@ -123,8 +125,9 @@ class Main:
         ]
         
         for name, icon_file, cmd in btns:
+            # FIXED ICON LOADING
             try:
-                img = Image.open(resource_path(f"asserts/logos/{icon_file}")).resize((24, 24), Image.Resampling.LANCZOS)
+                img = Image.open(resource_path(f"assets/icons/{icon_file}")).resize((24, 24), Image.Resampling.LANCZOS)
                 photo = ImageTk.PhotoImage(img)
                 self.icon_refs.append(photo) 
                 
