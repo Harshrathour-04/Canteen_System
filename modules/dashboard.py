@@ -49,7 +49,7 @@ class Dashboard:
         self.update_metrics()
 
     def create_card(self, parent, title, val, color, icon_filename):
-        card = Frame(parent, bg="white", highlightbackground="#E2E8F0", highlightthickness=1, width=200, height=100)
+        card = Frame(parent, bg="white", highlightbackground="#E2E8F0", highlightthickness=1, width=250, height=100)
         card.pack(side=LEFT, padx=(0, 20), pady=10)
         card.pack_propagate(False)
         
