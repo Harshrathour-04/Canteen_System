@@ -85,20 +85,20 @@ class Dashboard:
             conn = connect()
             cr = conn.cursor()
             
-            # 1. Total Orders Today (Using %s for MySQL)
-            cr.execute("SELECT COUNT(*) FROM sales WHERE order_date LIKE %s", (f"{today}%",))
+            # 1. Total Orders Today 
+            cr.execute("SELECT COUNT(*) FROM sales WHERE DATE(order_date) = CURDATE()")
             total_orders = cr.fetchone()[0] or 0
             
             # 2. Today's Sales (Only count completed/paid orders)
-            cr.execute("SELECT SUM(grand_total) FROM sales WHERE order_date LIKE %s AND status = 'Paid'", (f"{today}%",))
+            cr.execute("SELECT SUM(grand_total) FROM sales WHERE DATE(order_date) = CURDATE() AND status = 'Paid'")
             todays_sales = cr.fetchone()[0] or 0.0
             
             # 3. Pending Queue Today
-            cr.execute("SELECT COUNT(*) FROM sales WHERE order_date LIKE %s AND status = 'Pending'", (f"{today}%",))
+            cr.execute("SELECT COUNT(*) FROM sales WHERE DATE(order_date) = CURDATE() AND status = 'Pending'")
             pending_queue = cr.fetchone()[0] or 0
             
             # 4. Completed Today
-            cr.execute("SELECT COUNT(*) FROM sales WHERE order_date LIKE %s AND status = 'Paid'", (f"{today}%",))
+            cr.execute("SELECT COUNT(*) FROM sales WHERE DATE(order_date) = CURDATE() AND status = 'Paid'")
             completed = cr.fetchone()[0] or 0
             
             # Inject the fetched numbers directly into the Tkinter labels
@@ -115,8 +115,8 @@ class Dashboard:
         try:
             conn = connect()
             cr = conn.cursor()
-            # Fetching the 10 most recent orders from the sales table
-            cr.execute("SELECT order_id, customer_name, total_items, grand_total, status FROM sales ORDER BY order_id DESC LIMIT 10")
+            # Fetching only TODAY'S recent orders from the sales table
+            cr.execute("SELECT order_id, customer_name, total_items, grand_total, status FROM sales WHERE DATE(order_date) = CURDATE() ORDER BY order_id DESC LIMIT 10")
             rows = cr.fetchall()
             
             if self.running:

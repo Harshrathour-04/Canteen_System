@@ -127,7 +127,7 @@ class Main:
         for name, icon_file, cmd in btns:
             # FIXED ICON LOADING
             try:
-                img = Image.open(resource_path(f"assets/icons/{icon_file}")).resize((24, 24), Image.Resampling.LANCZOS)
+                img = Image.open(resource_path(f"assets/logos/{icon_file}")).resize((24, 24), Image.Resampling.LANCZOS)
                 photo = ImageTk.PhotoImage(img)
                 self.icon_refs.append(photo) 
                 
@@ -142,6 +142,7 @@ class Main:
                 self.sidebar_btns[name] = btn  
                 
             except Exception as e:
+                print(f"DEBUG: Failed to load {name} icon -> {e}") # <--- ADD THIS LINE
                 def command_wrapper_fallback(n=name, c=cmd):
                     self.update_highlight(n)
                     c()
