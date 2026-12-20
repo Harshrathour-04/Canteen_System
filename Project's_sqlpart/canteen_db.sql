@@ -39,5 +39,3 @@ update canteen_db.admins
 set password = 'harsh123'
 where username = 'harsh';
 
-USE canteen_db;
-ALTER TABLE sales ADD COLUMN items_ordered TEXT;
